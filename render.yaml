@@ -7,6 +7,14 @@ services:
     domains:
       - ashgrovesystems.co.uk
       - www.ashgrovesystems.co.uk
+    routes:
+      # Private admin dashboard: separate password-protected service, shown at /admin/
+      - type: redirect
+        source: /admin
+        destination: /admin/
+      - type: rewrite
+        source: /admin/*
+        destination: https://ashgrove-admin.onrender.com/admin/*
     headers:
       - path: /*
         name: X-Frame-Options

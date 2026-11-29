@@ -9,14 +9,11 @@ services:
       - www.ashgrovesystems.co.uk
     routes:
       # Private admin dashboard: separate password-protected service, shown at /admin/
-      # (Render treats /admin and /admin/ alike, so no redirect here: it would loop.
-      #  The admin service itself sends /admin to /admin/.)
+      # Only this one rule. A separate /admin rule loops, because Render treats /admin
+      # and /admin/ alike. Use the address with the trailing slash: /admin/
       - type: rewrite
         source: /admin/*
         destination: https://ashgrove-admin.onrender.com/admin/*
-      - type: rewrite
-        source: /admin
-        destination: https://ashgrove-admin.onrender.com/admin
     headers:
       - path: /*
         name: X-Frame-Options
